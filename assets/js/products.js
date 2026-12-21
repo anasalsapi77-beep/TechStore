@@ -217,10 +217,10 @@
   function getProductById(id) { return products.find(product => product.id === Number(id)) || null; }
   function productCard(product) {
     if (!product) return '';
-    return `<article class="product-card reveal-card">
+    return `<article class="product-card reveal-card reveal">
       <a class="product-art" href="product.html?id=${product.id}" aria-label="View ${escapeHTML(product.name)}">
         ${product.badge ? `<span class="product-badge">${escapeHTML(product.badge)}</span>` : ''}
-        <img src="assets/images/products/${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+        <img src="assets/images/products/${escapeHTML(product.image)}" alt="Original 3D-style render of ${escapeHTML(product.name)}" width="900" height="650" loading="lazy" decoding="async">
       </a>
       <div class="product-info">
         <div class="product-meta"><span>${escapeHTML(product.category)}</span><span class="rating">★ ${product.rating.toFixed(1)} <small>(${product.reviews})</small></span></div>

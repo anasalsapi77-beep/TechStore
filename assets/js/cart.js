@@ -10,8 +10,9 @@
     raw.forEach(row => {
       const id = Number(row?.id ?? row?.productId);
       const product = getProductById(id);
+      if (!product) return;
       const quantity = Math.max(1, Math.min(product.stock || 99, Number(row?.quantity) || 1));
-      if (product) merged.set(id, Math.min(99, (merged.get(id) || 0) + quantity));
+      merged.set(id, Math.min(product.stock || 99, (merged.get(id) || 0) + quantity));
     });
     return [...merged.entries()].map(([id, quantity]) => ({ id, quantity }));
   }
@@ -19,9 +20,10 @@
   function getItems() { return getCart().map(row => { const product = getProductById(row.id); return product ? { ...product, quantity: row.quantity } : null; }).filter(Boolean); }
   function addToCart(id, quantity = 1) {
     const product = getProductById(id); if (!product) return false;
-    const cart = getCart(); const existing = cart.find(row => row.id === product.id);
+    const cart = getCart(); const existing = cart.find(row => row.id === product.id); const before = existing?.quantity || 0;
     if (existing) existing.quantity = Math.min(product.stock || 99, existing.quantity + Math.max(1, Number(quantity) || 1));
     else cart.push({ id: product.id, quantity: Math.max(1, Math.min(product.stock || 99, Number(quantity) || 1)) });
+    if (existing && existing.quantity === before) { toast(`${product.name} is already at maximum demo stock.`, 'info'); return false; }
     saveCart(cart); toast(`${product.name} added to your cart.`); return true;
   }
   function removeFromCart(id) { const cart = getCart().filter(row => row.id !== Number(id)); saveCart(cart); toast('Item removed from your cart.'); }
@@ -52,9 +54,9 @@
       container.innerHTML = `<div class="empty-state"><div class="empty-icon">⌑</div><h2>Your cart is waiting for something good.</h2><p>Explore the collection and add a few favourites.</p><a class="btn btn-primary" href="products.html">Explore products</a></div>`;
     } else {
       container.innerHTML = items.map(item => `<article class="cart-line">
-        <a class="cart-line-art" href="product.html?id=${item.id}"><img src="assets/images/products/${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}"></a>
+        <a class="cart-line-art" href="product.html?id=${item.id}"><img src="assets/images/products/${escapeHTML(item.image)}" alt="3D-style render of ${escapeHTML(item.name)}" width="900" height="650" loading="lazy" decoding="async"></a>
         <div class="cart-line-main"><span class="eyebrow">${escapeHTML(item.category)}</span><h3><a href="product.html?id=${item.id}">${escapeHTML(item.name)}</a></h3><span class="cart-unit-price">${money(item.price)} each</span></div>
-        <div class="quantity-control" aria-label="Quantity for ${escapeHTML(item.name)}"><button type="button" data-cart-qty="${item.id}" data-step="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="99" value="${item.quantity}" data-cart-quantity="${item.id}" aria-label="Quantity"><button type="button" data-cart-qty="${item.id}" data-step="1" aria-label="Increase quantity">＋</button></div>
+        <div class="quantity-control" aria-label="Quantity for ${escapeHTML(item.name)}"><button type="button" data-cart-qty="${item.id}" data-step="-1" aria-label="Decrease quantity">−</button><input type="number" min="1" max="${item.stock || 99}" value="${item.quantity}" data-cart-quantity="${item.id}" aria-label="Quantity"><button type="button" data-cart-qty="${item.id}" data-step="1" aria-label="Increase quantity">＋</button></div>
         <strong class="cart-line-total">${money(item.price * item.quantity)}</strong>
         <button class="remove-button" type="button" data-remove-cart="${item.id}" aria-label="Remove ${escapeHTML(item.name)}">×</button>
       </article>`).join('');

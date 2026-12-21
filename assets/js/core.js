@@ -1,8 +1,12 @@
 /* Shared utilities and safe local persistence. */
 (() => {
   const read = (key, fallback) => {
-    try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); }
-    catch (error) { console.warn(`TechStore: could not read ${key}`, error); return fallback; }
+    try {
+      const value = localStorage.getItem(key);
+      if (value === null) return fallback;
+      try { return JSON.parse(value); }
+      catch { return value; }
+    } catch (error) { console.warn(`TechStore: could not read ${key}`, error); return fallback; }
   };
   const write = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); return true; }

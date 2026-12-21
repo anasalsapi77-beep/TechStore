@@ -1,16 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Tablet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Three-dimensional render of a large tablet and stylus with a cyan glowing display">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172238"/><stop offset="1" stop-color="#0a1221"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f7fb"/><stop offset=".25" stop-color="#8996aa"/><stop offset=".58" stop-color="#202b3b"/><stop offset="1" stop-color="#bbc6d6"/></linearGradient>
- <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64e6ff"/><stop offset=".55" stop-color="#a58aff"/><stop offset="1" stop-color="#101a31"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#64e6ff" stop-opacity=".42"/><stop offset="1" stop-color="#64e6ff" stop-opacity="0"/></radialGradient>
- <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="18"/></filter>
+<radialGradient id="bg" cx="50%" cy="42%" r="72%"><stop stop-color="#162a57"/><stop offset=".55" stop-color="#0a132b"/><stop offset="1" stop-color="#050814"/></radialGradient>
+<radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop stop-color="#2de2e6" stop-opacity=".42"/><stop offset="1" stop-color="#2de2e6" stop-opacity="0"/></radialGradient>
+<radialGradient id="ember" cx="50%" cy="50%" r="50%"><stop stop-color="#ff9e5e" stop-opacity=".3"/><stop offset="1" stop-color="#ff9e5e" stop-opacity="0"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f7ff"/><stop offset=".18" stop-color="#94aac7"/><stop offset=".55" stop-color="#2a3a57"/><stop offset=".82" stop-color="#a6bcd8"/><stop offset="1" stop-color="#eaf3ff"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2de2e6"/><stop offset=".38" stop-color="#3569d8"/><stop offset=".7" stop-color="#7c5cff"/><stop offset="1" stop-color="#0a1227"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
 </defs>
-<rect width="900" height="650" rx="34" fill="url(#bg)"/>
-<circle cx="700" cy="150" r="255" fill="url(#glow)"/>
-<circle cx="180" cy="530" r="250" fill="url(#glow)" opacity=".5"/>
-<path d="M0 490 C190 410 270 640 470 530 S750 410 900 500 V650 H0Z" fill="#fff" opacity=".035"/>
-<ellipse cx="455" cy="545" rx="255" ry="36" fill="#02050b" opacity=".55" filter="url(#shadow)"/>
-<g transform="translate(0 -5) rotate(-5 450 325)"><rect x="250" y="85" width="400" height="480" rx="34" fill="url(#metal)"/><rect x="264" y="99" width="372" height="452" rx="25" fill="#050a14"/><rect x="276" y="111" width="348" height="428" rx="17" fill="url(#screen)"/><path d="M276 360 Q380 180 500 265 T624 210 V539 H276Z" fill="#5fe8ff" opacity=".24"/><path d="M276 430 Q405 300 485 365 T624 300 V539 H276Z" fill="#aa87ff" opacity=".28"/><circle cx="450" cy="525" r="5" fill="#dce7f1"/></g>
-<circle cx="760" cy="490" r="4" fill="#fff" opacity=".35"/><circle cx="155" cy="155" r="3" fill="#fff" opacity=".45"/>
+<rect width="900" height="650" rx="36" fill="url(#bg)"/>
+<ellipse cx="450" cy="320" rx="360" ry="240" fill="url(#aura)"/>
+<ellipse cx="745" cy="110" rx="180" ry="145" fill="url(#ember)"/>
+<ellipse cx="450" cy="548" rx="290" ry="30" fill="#01030a" opacity=".65" filter="url(#blur)"/>
+<g transform="translate(0 8) rotate(-6 450 325)">
+<rect x="188" y="112" width="524" height="410" rx="34" fill="url(#frame)"/>
+<rect x="200" y="124" width="500" height="386" rx="25" fill="#050a18"/>
+<rect x="210" y="134" width="480" height="366" rx="18" fill="url(#screen)"/>
+<path d="M210 350 Q300 230 390 300 T510 230 T690 286 V500 H210Z" fill="#9dfaff" opacity=".16"/>
+<path d="M210 400 Q320 310 420 370 T560 320 T690 360 V500 H210Z" fill="#ffb35c" opacity=".12"/>
+<circle cx="450" cy="286" r="62" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+<path d="M420 286 H480 M450 256 V316" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<g transform="translate(650 102) rotate(18)">
+<rect x="0" y="0" width="18" height="350" rx="9" fill="url(#frame)"/>
+<rect x="4" y="8" width="10" height="326" rx="5" fill="#101c35"/>
+<path d="M2 326 L9 350 L16 326Z" fill="#2de2e6" opacity=".8"/>
+</g>
+</g>
+<circle cx="760" cy="475" r="4" fill="#eaffff" opacity=".55"/><circle cx="145" cy="160" r="3" fill="#eaffff" opacity=".5"/>
 </svg>

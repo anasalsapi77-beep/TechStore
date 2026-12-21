@@ -4,14 +4,23 @@ A responsive, multi-page technology storefront demo built with HTML, CSS and van
 
 **Live demo:** [Open TechStore](https://anasalsapi77-beep.github.io/TechStore/)
 
+## Design and motion
+
+- **Obsidian / Electric Cyan / Ember** design system shared across every page
+- Layered hero with pointer-tracked 3D card tilt, magnetic buttons, scroll-linked orbit depth and a cursor aura
+- Scroll-progress ticker and staggered reveal animations
+- Original local 3D-style SVG product renders and hero artwork — no hotlinked stock photos
+- Motion is opt-in through `assets/js/motion.js` and is fully disabled with `prefers-reduced-motion`
+- Keyboard-friendly navigation, visible focus styles, descriptive image `alt` text and lazy-loaded product art
+
 ## Features
 
 - Home page, product catalogue and product detail pages
 - Product search, category filtering and sorting
-- Shopping cart and wishlist
+- Shopping cart and wishlist with persistent browser storage
 - Demo checkout and contact/newsletter forms
 - Responsive navigation and mobile layouts
-- Browser storage for demo cart, wishlist and form state
+- Safer storage parsing for older or malformed local demo data
 
 ## Run locally
 
