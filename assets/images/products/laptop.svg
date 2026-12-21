@@ -1,16 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Laptop">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Three-dimensional render of an open gaming laptop with a cyan glowing display">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142238"/><stop offset="1" stop-color="#09111f"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f7fb"/><stop offset=".25" stop-color="#8996aa"/><stop offset=".58" stop-color="#202b3b"/><stop offset="1" stop-color="#bbc6d6"/></linearGradient>
- <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ee7ff"/><stop offset=".55" stop-color="#8a7bff"/><stop offset="1" stop-color="#101a31"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#6ee7ff" stop-opacity=".42"/><stop offset="1" stop-color="#6ee7ff" stop-opacity="0"/></radialGradient>
- <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="18"/></filter>
+<radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop stop-color="#162a57"/><stop offset=".55" stop-color="#0b1530"/><stop offset="1" stop-color="#050814"/></radialGradient>
+<radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop stop-color="#2de2e6" stop-opacity=".45"/><stop offset="1" stop-color="#2de2e6" stop-opacity="0"/></radialGradient>
+<radialGradient id="ember" cx="50%" cy="50%" r="50%"><stop stop-color="#ff9e5e" stop-opacity=".3"/><stop offset="1" stop-color="#ff9e5e" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef7ff"/><stop offset=".18" stop-color="#8ea4c2"/><stop offset=".52" stop-color="#263653"/><stop offset=".78" stop-color="#9fb4d2"/><stop offset="1" stop-color="#e9f2ff"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2de2e6"/><stop offset=".4" stop-color="#3568d8"/><stop offset=".72" stop-color="#7c5cff"/><stop offset="1" stop-color="#0b1530"/></linearGradient>
+<linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dbe7f7"/><stop offset=".18" stop-color="#9cafc9"/><stop offset="1" stop-color="#394965"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
 </defs>
-<rect width="900" height="650" rx="34" fill="url(#bg)"/>
-<circle cx="700" cy="150" r="255" fill="url(#glow)"/>
-<circle cx="180" cy="530" r="250" fill="url(#glow)" opacity=".5"/>
-<path d="M0 490 C190 410 270 640 470 530 S750 410 900 500 V650 H0Z" fill="#fff" opacity=".035"/>
-<ellipse cx="455" cy="545" rx="255" ry="36" fill="#02050b" opacity=".55" filter="url(#shadow)"/>
-<g transform="translate(0 -8)"><rect x="255" y="128" width="390" height="285" rx="18" fill="url(#metal)"/><rect x="268" y="141" width="364" height="258" rx="10" fill="#080d18"/><rect x="278" y="151" width="344" height="238" rx="6" fill="url(#screen)"/><path d="M278 332 Q405 235 510 285 T622 210 V389 H278Z" fill="#6ceaff" opacity=".23"/><path d="M278 350 Q395 270 480 330 T622 260 V389 H278Z" fill="#a38cff" opacity=".25"/><circle cx="450" cy="270" r="92" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M205 420 H695 L745 474 Q750 484 731 489 H170 Q151 484 158 474Z" fill="url(#metal)"/><path d="M205 420 H695 L675 444 H225Z" fill="#dce5f2" opacity=".45"/><rect x="385" y="425" width="130" height="5" rx="3" fill="#5d6878" opacity=".8"/></g>
-<circle cx="760" cy="490" r="4" fill="#fff" opacity=".35"/><circle cx="155" cy="155" r="3" fill="#fff" opacity=".45"/>
+<rect width="900" height="650" rx="36" fill="url(#bg)"/>
+<ellipse cx="470" cy="290" rx="360" ry="245" fill="url(#aura)"/>
+<ellipse cx="770" cy="115" rx="180" ry="150" fill="url(#ember)"/>
+<ellipse cx="455" cy="540" rx="285" ry="34" fill="#01030a" opacity=".65" filter="url(#blur)"/>
+<g transform="translate(0 -10)">
+<path d="M246 112 Q450 96 654 112 L670 405 Q450 421 230 405Z" fill="url(#metal)"/>
+<path d="M260 126 Q450 111 640 126 L652 391 Q450 405 248 391Z" fill="#060b18"/>
+<path d="M270 136 Q450 122 630 136 L641 381 Q450 394 259 381Z" fill="url(#screen)"/>
+<path d="M270 300 Q370 218 466 276 T641 230 L641 381 Q450 394 259 381Z" fill="#8ef9ff" opacity=".2"/>
+<path d="M270 336 Q390 262 492 322 T641 274 L641 381 Q450 394 259 381Z" fill="#ffb35c" opacity=".16"/>
+<circle cx="450" cy="252" r="82" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+<circle cx="450" cy="252" r="58" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1"/>
+<path d="M230 405 L670 405 L755 482 Q765 494 742 500 H158 Q135 494 145 482Z" fill="url(#deck)"/>
+<path d="M230 405 L670 405 L651 430 H249Z" fill="#f4f9ff" opacity=".34"/>
+<path d="M249 430 H651 L707 480 H193Z" fill="#263755" opacity=".72"/>
+<path d="M365 437 H535 L556 465 H344Z" fill="#111b31" opacity=".85"/>
+<rect x="402" y="444" width="96" height="5" rx="2.5" fill="#8fa4c4" opacity=".65"/>
+<path d="M158 482 H742 L755 491 Q764 499 742 501 H158 Q136 499 145 491Z" fill="#8da2c0" opacity=".55"/>
+<circle cx="450" cy="413" r="4" fill="#2de2e6" opacity=".9"/>
+</g>
+<circle cx="752" cy="470" r="4" fill="#eaffff" opacity=".55"/><circle cx="148" cy="170" r="3" fill="#eaffff" opacity=".5"/>
 </svg>

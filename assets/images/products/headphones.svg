@@ -1,16 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Wireless headphones">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Three-dimensional render of premium over-ear wireless headphones with cyan rings">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22203b"/><stop offset="1" stop-color="#0d1123"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f7fb"/><stop offset=".25" stop-color="#8996aa"/><stop offset=".58" stop-color="#202b3b"/><stop offset="1" stop-color="#bbc6d6"/></linearGradient>
- <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b68cff"/><stop offset=".55" stop-color="#5ee6ef"/><stop offset="1" stop-color="#101a31"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#b68cff" stop-opacity=".42"/><stop offset="1" stop-color="#b68cff" stop-opacity="0"/></radialGradient>
- <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="18"/></filter>
+<radialGradient id="bg" cx="50%" cy="42%" r="72%"><stop stop-color="#152a55"/><stop offset=".55" stop-color="#0a1229"/><stop offset="1" stop-color="#050814"/></radialGradient>
+<radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop stop-color="#2de2e6" stop-opacity=".4"/><stop offset="1" stop-color="#2de2e6" stop-opacity="0"/></radialGradient>
+<radialGradient id="ember" cx="50%" cy="50%" r="50%"><stop stop-color="#ff9e5e" stop-opacity=".3"/><stop offset="1" stop-color="#ff9e5e" stop-opacity="0"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef6ff"/><stop offset=".2" stop-color="#8ea5c7"/><stop offset=".5" stop-color="#273752"/><stop offset=".8" stop-color="#9fb5d4"/><stop offset="1" stop-color="#edf5ff"/></linearGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3d5378"/><stop offset=".45" stop-color="#101a30"/><stop offset="1" stop-color="#060b18"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
 </defs>
-<rect width="900" height="650" rx="34" fill="url(#bg)"/>
-<circle cx="700" cy="150" r="255" fill="url(#glow)"/>
-<circle cx="180" cy="530" r="250" fill="url(#glow)" opacity=".5"/>
-<path d="M0 490 C190 410 270 640 470 530 S750 410 900 500 V650 H0Z" fill="#fff" opacity=".035"/>
-<ellipse cx="455" cy="545" rx="255" ry="36" fill="#02050b" opacity=".55" filter="url(#shadow)"/>
-<g transform="translate(0 -8)"><path d="M270 350 V300 C270 185 350 100 450 100 S630 185 630 300 V350" fill="none" stroke="url(#metal)" stroke-width="48" stroke-linecap="round"/><path d="M288 310 C288 198 360 130 450 130 S612 198 612 310" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="7"/><rect x="235" y="300" width="105" height="200" rx="42" fill="url(#metal)"/><rect x="560" y="300" width="105" height="200" rx="42" fill="url(#metal)"/><rect x="251" y="316" width="73" height="168" rx="31" fill="#121a2a"/><rect x="576" y="316" width="73" height="168" rx="31" fill="#121a2a"/><path d="M270 350 Q290 330 310 350" stroke="url(#screen)" stroke-width="14" fill="none"/></g>
-<circle cx="760" cy="490" r="4" fill="#fff" opacity=".35"/><circle cx="155" cy="155" r="3" fill="#fff" opacity=".45"/>
+<rect width="900" height="650" rx="36" fill="url(#bg)"/>
+<ellipse cx="450" cy="330" rx="340" ry="245" fill="url(#aura)"/>
+<ellipse cx="735" cy="110" rx="180" ry="145" fill="url(#ember)"/>
+<ellipse cx="450" cy="548" rx="250" ry="28" fill="#01030a" opacity=".65" filter="url(#blur)"/>
+<g transform="translate(0 12)">
+<path d="M250 348 V256 Q250 124 450 124 T650 256 V348" fill="none" stroke="#050914" stroke-width="58" stroke-linecap="round"/>
+<path d="M250 348 V256 Q250 124 450 124 T650 256 V348" fill="none" stroke="url(#band)" stroke-width="38" stroke-linecap="round"/>
+<path d="M267 330 V255 Q267 143 450 143 T633 255 V330" fill="none" stroke="#2de2e6" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(203 300)">
+<rect x="0" y="22" width="88" height="210" rx="42" fill="url(#band)"/>
+<rect x="10" y="30" width="68" height="194" rx="34" fill="url(#cup)"/>
+<ellipse cx="44" cy="127" rx="55" ry="105" fill="#121f3b"/>
+<ellipse cx="44" cy="127" rx="42" ry="88" fill="#070d1d"/>
+<ellipse cx="44" cy="127" rx="32" ry="72" fill="none" stroke="#2de2e6" stroke-opacity=".75" stroke-width="5"/>
+<ellipse cx="44" cy="127" rx="20" ry="50" fill="#0e1a34"/>
+<path d="M24 68 Q44 48 64 68" stroke="#fff" stroke-opacity=".3" stroke-width="4" fill="none"/>
+</g>
+<g transform="translate(609 300)">
+<rect x="0" y="22" width="88" height="210" rx="42" fill="url(#band)"/>
+<rect x="10" y="30" width="68" height="194" rx="34" fill="url(#cup)"/>
+<ellipse cx="44" cy="127" rx="55" ry="105" fill="#121f3b"/>
+<ellipse cx="44" cy="127" rx="42" ry="88" fill="#070d1d"/>
+<ellipse cx="44" cy="127" rx="32" ry="72" fill="none" stroke="#ffb35c" stroke-opacity=".7" stroke-width="5"/>
+<ellipse cx="44" cy="127" rx="20" ry="50" fill="#0e1a34"/>
+<path d="M24 68 Q44 48 64 68" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none"/>
+</g>
+</g>
+<circle cx="760" cy="475" r="4" fill="#eaffff" opacity=".55"/><circle cx="145" cy="160" r="3" fill="#eaffff" opacity=".5"/>
 </svg>
