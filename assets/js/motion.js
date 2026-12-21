@@ -1,4 +1,7 @@
-/* Optional cinematic motion. No-ops entirely for reduced-motion or touch users. */
+/* Editorial motion layer: restrained tilt, magnetic actions and scroll reveals.
+   Opt-in: adds .js-motion only when fine motion is welcome, and fully no-ops
+   under prefers-reduced-motion. Depth stays subtle (max ~3.5deg) so the
+   gallery layout and typography remain the stars. */
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
@@ -6,12 +9,8 @@
   const root = document.documentElement;
   root.classList.add('js-motion');
 
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  const tiltSelector = '.product-card, .category-card, .detail-art, .hero-visual';
-  const magneticSelector = '.btn, .underlined-link, .hero-text-link, .icon-button';
-  const revealSelector = '.reveal, .section-heading, .category-card, .product-card, .feature-card, .quote-card, .editorial-panel, .summary-card, .checkout-form, .contact-form, .contact-intro, .order-success';
-
-  /* Scroll reveals, including nodes rendered after the initial script pass. */
+  /* Scroll reveals for headings, cards and editorial blocks (never forms or totals). */
+  const revealSelector = '.reveal, .section-heading, .category-card, .editorial-inner';
   const revealNodes = new WeakSet();
   let revealObserver = null;
   if ('IntersectionObserver' in window) {
@@ -21,14 +20,15 @@
         entry.target.classList.add('is-revealed');
         revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
   }
   function observeReveals(scope = document) {
     const nodes = scope.matches?.(revealSelector) ? [scope] : [...scope.querySelectorAll(revealSelector)];
     nodes.forEach((node, index) => {
       if (revealNodes.has(node)) return;
       revealNodes.add(node);
-      node.style.transitionDelay = `${Math.min(index, 6) * 55}ms`;
+      node.classList.add('reveal');
+      node.style.transitionDelay = `${(index % 3) * 40}ms`;
       if (revealObserver) revealObserver.observe(node);
       else node.classList.add('is-revealed');
     });
@@ -43,25 +43,11 @@
     mutationObserver.observe(document.body, { childList: true, subtree: true });
   }
 
-  if (!finePointer) return;
+  /* Fine pointers only from here on. */
+  if (!window.matchMedia('(pointer: fine)').matches) return;
 
-  /* Soft cursor aura. */
-  const glow = document.createElement('div');
-  glow.className = 'cursor-glow';
-  document.body.append(glow);
-  let glowX = 0, glowY = 0, glowFrame = 0;
-  window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    glowX = event.clientX; glowY = event.clientY; glow.classList.add('is-active');
-    if (glowFrame) return;
-    glowFrame = requestAnimationFrame(() => {
-      glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
-      glowFrame = 0;
-    });
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => glow.classList.remove('is-active'));
-
-  /* Pointer-tracked 3D tilt and light on cards/art. */
+  /* Pointer-tracked 3D tilt on cards, product art and the hero stage. */
+  const tiltSelector = '.product-card, .category-card, .detail-art, .hero-frame';
   let tiltTarget = null;
   function resetTilt(node) {
     if (!node) return;
@@ -72,7 +58,7 @@
     node.style.setProperty('--lift', '0px');
   }
   document.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType && event.pointerType !== 'mouse') return;
     const node = event.target.closest?.(tiltSelector);
     if (!node) { if (tiltTarget) { resetTilt(tiltTarget); tiltTarget = null; } return; }
     if (tiltTarget && tiltTarget !== node) resetTilt(tiltTarget);
@@ -80,15 +66,16 @@
     const rect = node.getBoundingClientRect();
     const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
     const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-    node.style.setProperty('--rx', `${(0.5 - py) * 9}deg`);
-    node.style.setProperty('--ry', `${(px - 0.5) * 12}deg`);
-    node.style.setProperty('--mx', `${px * 100}%`);
-    node.style.setProperty('--my', `${py * 100}%`);
+    node.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+    node.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+    node.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    node.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
     node.style.setProperty('--lift', '-4px');
   }, { passive: true });
   document.addEventListener('pointerleave', () => { if (tiltTarget) { resetTilt(tiltTarget); tiltTarget = null; } });
 
-  /* Magnetic buttons. */
+  /* Subtle magnetic pull for primary actions. */
+  const magneticSelector = '.btn, .underlined-link, .hero-text-link, .icon-button, .newsletter-form button';
   let magneticTarget = null;
   function resetMagnetic(node) {
     if (!node) return;
@@ -96,7 +83,7 @@
     node.style.setProperty('--mag-y', '0px');
   }
   document.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType && event.pointerType !== 'mouse') return;
     const node = event.target.closest?.(magneticSelector);
     if (!node) { if (magneticTarget) { resetMagnetic(magneticTarget); magneticTarget = null; } return; }
     if (magneticTarget && magneticTarget !== node) resetMagnetic(magneticTarget);
@@ -104,25 +91,8 @@
     const rect = node.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
-    node.style.setProperty('--mag-x', `${px * 7}px`);
-    node.style.setProperty('--mag-y', `${py * 5}px`);
+    node.style.setProperty('--mag-x', `${(px * 5).toFixed(2)}px`);
+    node.style.setProperty('--mag-y', `${(py * 3).toFixed(2)}px`);
   }, { passive: true });
   document.addEventListener('pointerleave', () => { if (magneticTarget) { resetMagnetic(magneticTarget); magneticTarget = null; } });
-
-  /* Hero depth tied to scroll. */
-  const grid = document.querySelector('.hero-gridline');
-  const orbit = document.querySelector('.orbit-two');
-  if (grid || orbit) {
-    let scrollFrame = 0;
-    const update = () => {
-      const y = window.scrollY;
-      if (grid) grid.style.setProperty('--parallax', `${Math.min(y * 0.12, 70)}px`);
-      if (orbit) orbit.style.setProperty('--spin', `${y * 0.22}deg`);
-      scrollFrame = 0;
-    };
-    window.addEventListener('scroll', () => {
-      if (!scrollFrame) scrollFrame = requestAnimationFrame(update);
-    }, { passive: true });
-    update();
-  }
 })();

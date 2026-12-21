@@ -15,7 +15,7 @@
     document.querySelectorAll('[data-wishlist-count]').forEach(node => { node.textContent = wishCount; node.classList.toggle('has-items', wishCount > 0); node.setAttribute('aria-label', `${wishCount} saved items`); });
   }
   window.addEventListener('techstore:update', updateBadges); window.addEventListener('storage', updateBadges); updateBadges();
-  const revealTargets = document.querySelectorAll('.section-heading, .category-card, .product-card, .feature-card, .quote-card, .editorial-panel');
+  const revealTargets = document.querySelectorAll('.section-heading, .category-card, .product-card, .editorial-inner, .hero-stage');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); observer.unobserve(entry.target); } }), { threshold: .12 });
     revealTargets.forEach(node => observer.observe(node));
