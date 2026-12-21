@@ -6,12 +6,12 @@ A responsive, multi-page technology storefront demo built with HTML, CSS and van
 
 ## Design and motion
 
-- **Obsidian / Electric Cyan / Ember** design system shared across every page
-- Layered hero with pointer-tracked 3D card tilt, magnetic buttons, scroll-linked orbit depth and a cursor aura
-- Scroll-progress ticker and staggered reveal animations
-- Original local 3D-style SVG product renders and hero artwork — no hotlinked stock photos
-- Motion is opt-in through `assets/js/motion.js` and is fully disabled with `prefers-reduced-motion`
-- Keyboard-friendly navigation, visible focus styles, descriptive image `alt` text and lazy-loaded product art
+- **Quiet Instruments** editorial art direction: warm paper (`#F4F0E8`), ink (`#171A1C`), cobalt (`#2547D0`), vermilion (`#C33A25`) and pine (`#1D6B55`) accents
+- Instrument Serif display typography paired with Archivo for UI and body copy
+- Product and hero artwork presented as dark instrument plates inside a light gallery layout, with organized, ruled sections across every page
+- Original local SVG product and hero renders — no hotlinked stock images
+- Restrained motion in `assets/js/motion.js`: scroll reveals, subtle fine-pointer tilt and magnetic buttons, all disabled under `prefers-reduced-motion`
+- Responsive layouts, keyboard-friendly navigation, visible focus styles, descriptive image `alt` text and lazy-loaded imagery
 
 ## Features
 

@@ -7,7 +7,6 @@
   if (page === 'home') {
     renderGrid(document.getElementById('featuredProducts'), products.filter(item => item.featured).slice(0, 4));
     renderGrid(document.getElementById('bestSellers'), [...products].sort((a,b) => b.rating-a.rating).slice(0, 3));
-    renderGrid(document.getElementById('newArrivals'), products.filter(item => item.badge === 'NEW ARRIVAL'));
   }
   if (page === 'products') {
     const grid = document.getElementById('productsGrid'); const search = document.getElementById('productSearch'); const sort = document.getElementById('sortProducts'); const count = document.getElementById('resultsCount');
